@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pipeline CI/CD automatizado para deploy de site estático no AWS S3 e CloudFront" />
+    <title>Automatizador CI/CD - S3 + CloudFront</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🚀 Automatizador CI/CD</h1>
+      <p>Site estático deployado automaticamente para AWS S3 e CloudFront via GitHub Actions</p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>📋 Sobre o Projeto</h2>
+        <p>
+          Este é um exemplo prático de pipeline CI/CD que demonstra a automação completa do ciclo de vida 
+          de um site estático. Toda vez que você faz um <code>git push</code> para a branch <code>main</code>, 
+          o GitHub Actions automaticamente:
+        </p>
+        <ul style="margin-left: 1.5rem; color: var(--text-light);">
+          <li>Autentica na AWS usando credenciais seguras</li>
+          <li>Sincroniza os arquivos com o bucket S3</li>
+          <li>Invalida o cache do CloudFront (se configurado)</li>
+          <li>Garante que o site está sempre atualizado</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>⚙️ Como Funciona</h2>
+        <h3>1. Desenvolvimento</h3>
+        <p>
+          Você desenvolve localmente e faz commit das alterações no repositório Git.
+        </p>
+        
+        <h3>2. Push para GitHub</h3>
+        <p>
+          Ao fazer <code>git push origin main</code>, o GitHub Actions detecta automaticamente 
+          a mudança e inicia o workflow de deploy.
+        </p>
+        
+        <h3>3. Deploy Automatizado</h3>
+        <p>
+          O workflow sincroniza os arquivos com o S3 usando <code>aws s3 sync</code>, 
+          garantindo que apenas arquivos modificados sejam enviados.
+        </p>
+        
+        <h3>4. Invalidação do Cache</h3>
+        <p>
+          Se o CloudFront estiver configurado, uma invalidação é criada automaticamente 
+          para garantir que os usuários vejam o conteúdo mais recente.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>🛠️ Tech Stack</h2>
+        <ul style="margin-left: 1.5rem; color: var(--text-light);">
+          <li><strong>AWS S3:</strong> Armazenamento e hospedagem de site estático</li>
+          <li><strong>AWS CloudFront:</strong> CDN global com HTTPS e cache inteligente</li>
+          <li><strong>GitHub Actions:</strong> Pipeline de CI/CD automatizado</li>
+          <li><strong>Git:</strong> Controle de versão</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>✨ Diferenciais</h2>
+        <p>
+          <span class="status-badge">HTTPS</span>
+          <span class="status-badge">CDN Global</span>
+          <span class="status-badge">Deploy Automático</span>
+          <span class="status-badge">Cache Inteligente</span>
+        </p>
+        <p style="margin-top: 1rem;">
+          Este projeto implementa CloudFront na frente do S3, garantindo que o site seja servido 
+          via HTTPS (S3 puro é apenas HTTP). Isso demonstra conhecimento em performance, 
+          distribuição de conteúdo e boas práticas de segurança.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Atualizado em 2025 • Feito com ❤️ para demonstrar automação DevOps</p>
+    </footer>
+  </body>
+</html>
