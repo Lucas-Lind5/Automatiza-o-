@@ -209,45 +209,6 @@ aws cloudfront create-invalidation --distribution-id E1234567890ABC --paths "/*"
 aws cloudformation describe-stacks --stack-name site-static-stack --query "Stacks[0].Outputs"
 ```
 
-### Testar se o site está rodando (sem credenciais AWS)
-
-Você pode testar se a aplicação está acessível sem precisar de credenciais AWS! O script faz uma simples requisição HTTP para verificar se o site está respondendo.
-
-#### Opção 1: PowerShell (Windows)
-
-```powershell
-# Com URL manual (não precisa de credenciais AWS)
-.\scripts\test-site.ps1 -SiteURL "https://d1234567890abc.cloudfront.net"
-
-# Ou buscar automaticamente do CloudFormation (requer credenciais AWS)
-.\scripts\test-site.ps1
-```
-
-#### Opção 2: Bash/Shell (Linux/Mac/Git Bash)
-
-```bash
-# Com URL manual (não precisa de credenciais AWS)
-./scripts/test-site.sh https://d1234567890abc.cloudfront.net
-```
-
-#### Opção 3: Usando curl diretamente
-
-```bash
-# Teste simples com curl
-curl -I https://d1234567890abc.cloudfront.net
-
-# Ou verificar o conteúdo
-curl https://d1234567890abc.cloudfront.net
-```
-
-O script de teste verifica:
-- ✅ Se o site responde com status 200 OK
-- ✅ Se está usando HTTPS
-- ✅ Se o conteúdo esperado está presente
-- ✅ Informações sobre a resposta HTTP
-
-**💡 Dica**: Você pode obter a URL do CloudFront nos outputs do CloudFormation ou no console AWS.
-
 ## 🔒 Segurança e Boas Práticas
 
 - ✅ Bucket S3 privado (não público)

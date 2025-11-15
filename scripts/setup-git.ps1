@@ -81,6 +81,4 @@ Write-Host "   2. Nome do repositório: $RepositoryName" -ForegroundColor White
 Write-Host "   3. NÃO marque 'Add a README file' (já temos um)" -ForegroundColor White
 Write-Host "   4. Após criar, execute:" -ForegroundColor White
 Write-Host "      git push -u origin main" -ForegroundColor Yellow
-Write-Host ""
-Write-Host "📖 Para mais detalhes, consulte: GUIA_GITHUB.md" -ForegroundColor Cyan
 
